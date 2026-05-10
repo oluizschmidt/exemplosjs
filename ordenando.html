@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordenando Valores</title>
+    <script src="ordenando.js"></script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        width: 550px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 8px;
+      }
+
+      button {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        margin: 5px 5px 10px 0;
+      }
+
+      hr {
+        margin: 15px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ordenando Valores</h1>
+
+    <label>Valor</label>
+    <input type="number" id="valor" value="1" />
+
+    <button onclick="add()">Adicionar</button>
+
+    <hr />
+
+    <select id="algoritmo">
+      <option selected>Bubble Sort</option>
+      <option>Selection Sort</option>
+      <option>Quick Sort</option>
+    </select>
+
+    <button onclick="ordenar()">Ordenar</button>
+    <button onclick="misturar()">Misturar</button>
+
+    <hr />
+
+    <ul id="valores"></ul>
+
+    <script>
+      function add() {
+        let campo = document.getElementById("valor");
+        let lista = document.getElementById("valores");
+
+        let node = document.createElement("li");
+        let texto = document.createTextNode(campo.value);
+
+        node.appendChild(texto);
+        lista.appendChild(node);
+      }
+
+      function ordenar() {
+        let lista = document.getElementById("valores");
+        let selecao = document.getElementById("algoritmo");
+
+        let vetor = [];
+
+        for (let i = 0; i < lista.children.length; i++) {
+          vetor.push(eval(lista.children[i].innerHTML));
+        }
+
+        if (selecao.selectedIndex === 0) {
+          bubble_sort(vetor);
+        } else if (selecao.selectedIndex === 1) {
+          selection_sort(vetor);
+        } else {
+          quick_sort(vetor, 0, vetor.length - 1);
+        }
+
+        lista.innerHTML = vetor
+          .map((valor) => "<li>" + valor + "</li>")
+          .reduce((total, item) => total + item, "");
+      }
+
+      function misturar() {
+        let lista = document.getElementById("valores");
+
+        let vetor = [];
+
+        for (let i = 0; i < lista.children.length; i++) {
+          vetor.push(eval(lista.children[i].innerHTML));
+        }
+
+        shuffle(vetor, vetor.length * 2);
+
+        lista.innerHTML = vetor
+          .map((valor) => "<li>" + valor + "</li>")
+          .reduce((total, item) => total + item, "");
+      }
+    </script>
+  </body>
+</html>
